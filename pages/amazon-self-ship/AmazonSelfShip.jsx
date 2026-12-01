@@ -12,7 +12,7 @@ import {
   ClipboardText,
   Clock,
   Package,
-  PackageOpen,
+  Package,
   ArrowsClockwise,
   ShoppingBag,
   Storefront,
@@ -33,7 +33,7 @@ const workflowSteps = [
   { icon: Package, title: "Auto-import Self-Ship orders", step: "Step 2" },
   { icon: ClipboardText, title: "Select courier of your choice", step: "Step 3" },
   { icon: CalendarBlank, title: "Schedule Pickup & Ship", step: "Step 4" },
-  { icon: PackageOpen, title: "Tracking updates synced to Amazon → Delivered", step: "Step 5" }
+  { icon: Package, title: "Tracking updates synced to Amazon → Delivered", step: "Step 5" }
 ];
 
 const benefits = [
