@@ -18,6 +18,7 @@ export default defineConfig({
         amazonSelfShip: page("amazon-self-ship"),
         knowledgeBase: page("knowledge-base"),
         figmaImporter: page("figma-importer"),
+        franchise: page("franchise"),
         legacyHome: legacy("index.html"),
         legacyAmazonSelfShip: legacy("amazon-self-ship.html"),
         legacyFigmaImporter: legacy("figma-importer.html"),
