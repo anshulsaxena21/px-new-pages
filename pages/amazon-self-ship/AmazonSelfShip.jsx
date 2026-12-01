@@ -12,7 +12,6 @@ import {
   ClipboardText,
   Clock,
   Package,
-  Package,
   ArrowsClockwise,
   ShoppingBag,
   Storefront,
