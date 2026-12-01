@@ -2,23 +2,23 @@ import React, { useState } from "react";
 import logo from "../../src/images/ParcelX_Logo.svg";
 import warehouseHero from "./assets/franchise-warehouse-hero.jpg";
 import dashboard from "../fulfillment/assets/fulfillment-dashboard-laptop.png";
-import partnerVisual from "../fulfillment/assets/fulfillment-technology-person-dashboard.png";
+import warehouseShelves from "../fulfillment/assets/fulfillment-hero-warehouse.png";
 import "./Franchise.css";
 
 const faqs = [
   ["What is a ParcelX Franchise?", "A ParcelX Franchise lets you run a shipping business under your own brand. You build your customer network and add shipment orders through your dashboard, while ParcelX manages the shipping operations."],
-  ["Will I get my own branded platform?", "Yes. The franchise model includes a white-labelled platform configured around your business identity and the agreed onboarding scope."],
+  ["Will I get my own branded platform?", "The franchise model includes a white-labelled platform configured around your business identity and the agreed onboarding scope."],
   ["Do I need my own courier network or vehicles?", "No. ParcelX provides access to its logistics infrastructure and coordinates the shipping operations covered under your franchise agreement."],
-  ["What will I be responsible for?", "Your focus is building relationships with local businesses, onboarding customers and adding shipment orders through your platform."],
+  ["What will I be responsible for?", "Your focus is building relationships with local businesses, onboarding customers and adding their shipment orders through your platform."],
   ["Who manages pickups and deliveries?", "ParcelX coordinates courier allocation, pickup operations, shipment tracking and delivery workflows."],
-  ["How does the partner earning model work?", "Commercial terms, partner margins and applicable fees are shared during the franchise discussion and depend on the agreed partner model."]
+  ["How does the partner earning model work?", "Commercial terms, partner margins and applicable fees are discussed during the franchise conversation and depend on the agreed partner model."]
 ];
 
-const steps = [
-  ["01", "Build your network", "Bring local sellers, ecommerce brands and businesses on board."],
-  ["02", "Add shipment orders", "Create shipment bookings through your own branded dashboard."],
-  ["03", "ParcelX runs operations", "We coordinate courier allocation, pickup, tracking and delivery."],
-  ["04", "Grow your business", "Stay close to customers and expand your shipping network."]
+const process = [
+  ["01", "Bring businesses on board", "Build relationships with sellers and local businesses that need shipping."],
+  ["02", "Add the shipment order", "Enter pickup, delivery and parcel details in your branded dashboard."],
+  ["03", "ParcelX takes over", "Our team coordinates courier allocation, pickup, tracking and delivery."],
+  ["04", "Grow your network", "Stay close to your customers and expand your shipping business."]
 ];
 
 export default function Franchise() {
@@ -38,57 +38,183 @@ export default function Franchise() {
         <a className="fr-brand" href="#top" aria-label="ParcelX home"><img src={logo} alt="ParcelX" /></a>
         <button className="fr-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}><span /><span /></button>
         <nav className={mobileOpen ? "fr-nav is-open" : "fr-nav"} aria-label="Main navigation">
-          <a href="#model" onClick={closeMenu}>Franchise model</a><a href="#platform" onClick={closeMenu}>Platform</a><a href="#how-it-works" onClick={closeMenu}>How it works</a><a href="#faqs" onClick={closeMenu}>FAQs</a>
+          <a href="#model" onClick={closeMenu}>The model</a>
+          <a href="#platform" onClick={closeMenu}>Platform</a>
+          <a href="#process" onClick={closeMenu}>How it works</a>
+          <a href="#faqs" onClick={closeMenu}>FAQs</a>
         </nav>
-        <div className="fr-header-actions"><a className="fr-login" href="https://seller.parcelx.in/login">Partner login</a><a className="fr-button fr-button-small" href="#apply">Apply for franchise <span>↗</span></a></div>
+        <div className="fr-header-actions">
+          <a className="fr-login" href="https://seller.parcelx.in/login">Partner login</a>
+          <a className="fr-button fr-button-small" href="#apply">Apply for franchise <span>↗</span></a>
+        </div>
       </header>
 
       <section className="fr-hero" id="top">
         <div className="fr-hero-copy">
           <p className="fr-kicker"><span /> PARCELX FRANCHISE</p>
-          <h1>Start your own<br />shipping business.<br /><em>We’ll run the logistics.</em></h1>
-          <p className="fr-hero-description">Get your own branded shipping platform. Bring businesses on board, add shipment orders, and let ParcelX manage shipping operations from pickup to delivery.</p>
-          <div className="fr-hero-actions"><a className="fr-button" href="#apply">Apply for franchise <span>↗</span></a><a className="fr-text-link" href="#how-it-works">See how it works <span>↓</span></a></div>
-          <div className="fr-proof-strip"><div><strong>29,000+</strong><span>Serviceable pincodes*</span></div><i /><div><strong>220+</strong><span>Countries via Videsh*</span></div><i /><div><strong>Your brand</strong><span>Our logistics network</span></div></div>
-          <small className="fr-footnote">*ParcelX network coverage; serviceability varies by shipment and location.</small>
+          <h1>Build your<br />shipping business.<br /><em>We’ll move every parcel.</em></h1>
+          <p className="fr-hero-description">Run your own branded shipping business without building a courier network. Bring customers on board, add orders through your dashboard, and let ParcelX manage the logistics.</p>
+          <div className="fr-hero-actions">
+            <a className="fr-button" href="#apply">Become a franchise partner <span>↗</span></a>
+            <a className="fr-text-link" href="#process">See how it works <span>↓</span></a>
+          </div>
+          <div className="fr-hero-stats">
+            <div><strong>29,000+</strong><span>Serviceable pincodes*</span></div>
+            <div><strong>220+</strong><span>Countries via Videsh*</span></div>
+            <div><strong>One platform</strong><span>Your brand, our operations</span></div>
+          </div>
+          <small className="fr-footnote">*ParcelX network figures; serviceability depends on shipment and location.</small>
         </div>
-        <div className="fr-hero-visual">
-          <div className="fr-hero-visual-bg" />
-          <img className="fr-hero-warehouse" src={warehouseHero} alt="Parcel operations inside a modern logistics warehouse" />
-          <div className="fr-hero-dashboard"><img src={dashboard} alt="ParcelX shipment dashboard shown on a laptop" /></div>
-          <div className="fr-photo-caption"><span className="fr-status-dot" /><div><b>Shipping operations</b><small>Managed by ParcelX</small></div></div>
+        <div className="fr-hero-image">
+          <img src={warehouseHero} alt="ParcelX franchise partner in a modern parcel warehouse" />
+          <div className="fr-hero-image-label"><span /> Logistics infrastructure, ready to work for your business</div>
         </div>
       </section>
 
-      <section className="fr-model-intro" id="model">
-        <p className="fr-section-label">THE FRANCHISE MODEL</p>
-        <div className="fr-intro-grid"><h2>The customer relationship is yours.<br /><span>The shipping operation is ours.</span></h2><div className="fr-intro-copy"><p>Build a shipping business without building a courier network from scratch. ParcelX gives you a white-labelled platform and the logistics infrastructure behind it.</p><p>You focus on customer acquisition and order entry. We take care of the work that moves every shipment.</p></div></div>
+      <section className="fr-model" id="model">
+        <div className="fr-section-index">01 / THE FRANCHISE MODEL</div>
+        <div className="fr-model-head">
+          <h2>You own the customer relationship.<br /><em>We own the shipping complexity.</em></h2>
+          <p>ParcelX gives you the branded platform and logistics infrastructure to build a shipping business. You focus on finding and serving customers; we manage the operations behind each order.</p>
+        </div>
+        <div className="fr-responsibility">
+          <article>
+            <span className="fr-responsibility-label">YOUR BUSINESS</span>
+            <h3>Build the network.</h3>
+            <ul>
+              <li>Acquire and onboard local businesses</li>
+              <li>Build relationships with merchants</li>
+              <li>Add shipment orders through your dashboard</li>
+              <li>Grow your brand and customer base</li>
+            </ul>
+          </article>
+          <article>
+            <span className="fr-responsibility-label">PARCELX OPERATIONS</span>
+            <h3>Move the shipments.</h3>
+            <ul>
+              <li>Courier allocation and booking</li>
+              <li>Pickup coordination</li>
+              <li>Shipment tracking and updates</li>
+              <li>Delivery and exception workflows</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <section className="fr-platform" id="platform">
-        <div className="fr-platform-image"><div className="fr-image-glow" /><img src={dashboard} alt="ParcelX dashboard with order, shipment and performance overview" /></div>
-        <div className="fr-platform-copy"><p className="fr-kicker">YOUR BUSINESS WORKSPACE</p><h2>Your brand on the platform.<br /><em>ParcelX behind every order.</em></h2><p>Give your customers a branded shipping experience with a simple workspace to create orders, follow shipments and stay on top of daily activity.</p>
-          <ul><li><span>01</span><div><b>White-labelled identity</b><small>Your platform, presented under your business brand.</small></div></li><li><span>02</span><div><b>Simple order entry</b><small>Add shipment and customer details from one place.</small></div></li><li><span>03</span><div><b>Shipment visibility</b><small>Follow order progress and access tracking updates.</small></div></li></ul>
+        <div className="fr-platform-visual">
+          <img src={dashboard} alt="ParcelX shipping dashboard showing order activity, shipment status and analytics" />
+          <span className="fr-visual-caption">A clearer view of every order.</span>
+        </div>
+        <div className="fr-platform-copy">
+          <div className="fr-section-index">02 / YOUR WHITE-LABEL PLATFORM</div>
+          <h2>Your brand up front.<br /><em>ParcelX behind the scenes.</em></h2>
+          <p>A simple workspace for your team to create shipment orders, review activity and follow parcel movement—presented under your business identity.</p>
+          <div className="fr-platform-list">
+            <div><span>01</span><p><b>Your branded experience</b><small>A platform configured around your business identity.</small></p></div>
+            <div><span>02</span><p><b>Simple shipment entry</b><small>Add parcel, pickup and delivery details in one place.</small></p></div>
+            <div><span>03</span><p><b>Order and tracking visibility</b><small>Follow shipment progress from a single workspace.</small></p></div>
+          </div>
         </div>
       </section>
 
-      <section className="fr-capabilities"><div className="fr-capabilities-head"><p className="fr-kicker">BUILT AROUND YOUR DAY-TO-DAY</p><h2>Everything you need to run<br /><em>your shipping business.</em></h2></div>
-        <div className="fr-capability-list"><article><span>01</span><h3>Your own<br />branded platform</h3><p>Give your business its own identity with a white-labelled shipping dashboard.</p></article><article><span>02</span><h3>Easy order<br />management</h3><p>Create shipment bookings and manage customer orders in one workspace.</p></article><article><span>03</span><h3>Pickup &amp; delivery<br />operations</h3><p>ParcelX coordinates courier allocation, pickups and delivery workflows.</p></article><article><span>04</span><h3>Business reports<br />&amp; insights</h3><p>Review order history, shipment status and business activity.</p></article></div>
+      <section className="fr-capabilities">
+        <div className="fr-section-index">03 / WHAT YOU GET</div>
+        <div className="fr-capabilities-heading">
+          <h2>Everything your shipping business needs.<br /><em>Nothing you need to build from scratch.</em></h2>
+          <p>Technology, courier access and operational support—brought together through the ParcelX franchise model.</p>
+        </div>
+        <div className="fr-capability-row">
+          <article><span>01</span><h3>White-label platform</h3><p>Your business identity across the partner experience.</p></article>
+          <article><span>02</span><h3>Order management</h3><p>Create bookings and manage shipment details.</p></article>
+          <article><span>03</span><h3>Courier network</h3><p>Access shipping options through ParcelX.</p></article>
+          <article><span>04</span><h3>Operational support</h3><p>Pickup, tracking and delivery coordination.</p></article>
+        </div>
       </section>
 
-      <section className="fr-process" id="how-it-works"><div className="fr-process-heading"><p className="fr-kicker">A CLEAR DIVISION OF WORK</p><h2>Four steps. One shipping business.</h2></div><div className="fr-process-grid">{steps.map(([number,title,body]) => <article key={number}><span className="fr-process-number">{number}</span><h3>{title}</h3><p>{body}</p></article>)}</div></section>
-
-      <section className="fr-operations"><div className="fr-operations-photo"><img src={warehouseHero} alt="Parcel inventory and logistics operations" /><div className="fr-operations-photo-note"><span>PARCELX OPERATIONS</span><b>From pickup to delivery.</b></div></div><div className="fr-operations-copy"><p className="fr-kicker">THE WORK BEHIND EVERY ORDER</p><h2>You grow the business.<br /><em>We run the logistics.</em></h2><p>Once an order is added, ParcelX coordinates the shipping workflow through its logistics infrastructure. You stay focused on serving customers while our team manages shipment movement.</p><div className="fr-ops-rows"><div><b>Courier allocation</b><span>Access to a multi-courier network.</span></div><div><b>Pickup coordination</b><span>Shipment pickup workflows.</span></div><div><b>Real-time tracking</b><span>Visibility as shipments move.</span></div><div><b>Delivery support</b><span>Operational help for exceptions.</span></div></div></div></section>
-
-      <section className="fr-partner-visual"><div className="fr-partner-copy"><p className="fr-kicker">A PARTNER MODEL BUILT AROUND YOU</p><h2>You build the relationships.<br /><em>We support the shipment journey.</em></h2><p>Keep your attention on merchants and customers. ParcelX provides the platform and operational backbone that supports the shipping experience.</p></div><img src={partnerVisual} alt="A business owner preparing a parcel while reviewing shipment activity" /></section>
-
-      <section className="fr-apply" id="apply"><div className="fr-apply-copy"><p className="fr-kicker">TAKE THE FIRST STEP</p><h2>Ready to build<br /><em>your shipping business?</em></h2><p>Tell us a little about yourself. Our franchise team will connect with you to discuss the model, requirements and next steps.</p><div className="fr-apply-promise"><span>01</span><div><b>Your own branded platform</b><small>A business identity customers can recognise.</small></div></div><div className="fr-apply-promise"><span>02</span><div><b>Logistics managed by ParcelX</b><small>Operational infrastructure behind every order.</small></div></div></div>
-        <form className="fr-apply-form" onSubmit={submitForm}><div className="fr-form-heading"><span>FRANCHISE ENQUIRY</span><h3>Let’s talk business.</h3><p>Share your details and we’ll be in touch.</p></div><div className="fr-form-grid"><label>Full name<input required name="name" placeholder="Enter your name" /></label><label>Mobile number<input required name="phone" type="tel" placeholder="+91 00000 00000" /></label><label>Email address<input required name="email" type="email" placeholder="you@company.com" /></label><label>City / State<input required name="location" placeholder="Where will you operate?" /></label><label>Business name<input name="business" placeholder="Your business name" /></label><label>Monthly shipment volume<select name="volume" defaultValue=""><option value="" disabled>Select volume</option><option>Below 500</option><option>500–2,000</option><option>2,000–5,000</option><option>5,000+</option></select></label></div><button className="fr-button fr-form-submit" type="submit">Submit franchise enquiry <span>↗</span></button>{submitted && <p className="fr-form-note" role="status">Thanks for your interest. Connect this form to the franchise lead endpoint before launch.</p>}<small className="fr-privacy-note">Your details will only be used to contact you about this enquiry.</small></form>
+      <section className="fr-process" id="process">
+        <div className="fr-process-top">
+          <div className="fr-section-index">04 / HOW IT WORKS</div>
+          <h2>From your first customer<br /><em>to their doorstep.</em></h2>
+          <p>A straightforward division of work. You create demand and add the order; ParcelX takes care of the shipping journey.</p>
+        </div>
+        <div className="fr-process-steps">
+          {process.map(([number, title, body]) => (
+            <article key={number}>
+              <span className="fr-process-number">{number}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <section className="fr-faq" id="faqs"><div className="fr-faq-heading"><p className="fr-kicker">NEED TO KNOW MORE?</p><h2>Good questions.<br /><em>Clear answers.</em></h2><p>Understand how the ParcelX Franchise works and what each side takes care of.</p></div><div className="fr-faq-list">{faqs.map(([question,answer],index)=><article className={activeFaq===index?"fr-faq-item is-active":"fr-faq-item"} key={question}><button type="button" aria-expanded={activeFaq===index} onClick={()=>setActiveFaq(activeFaq===index?-1:index)}><span>{question}</span><b>{activeFaq===index?"−":"+"}</b></button>{activeFaq===index&&<p>{answer}</p>}</article>)}</div></section>
+      <section className="fr-operations">
+        <div className="fr-operations-copy">
+          <div className="fr-section-index">05 / THE OPERATIONS BACKBONE</div>
+          <h2>Keep your attention<br />on the business.<br /><em>We’ll handle the movement.</em></h2>
+          <p>After you create an order, ParcelX coordinates the shipping workflow through its logistics network. Your dashboard keeps you informed while our team manages the operational side.</p>
+          <a className="fr-inline-link" href="#apply">Discuss the franchise model <span>↗</span></a>
+        </div>
+        <div className="fr-operations-visual">
+          <img src={warehouseShelves} alt="Parcels organised on warehouse shelves, ready for shipping operations" />
+          <span>THE PARCELX LOGISTICS NETWORK</span>
+        </div>
+      </section>
 
-      <footer className="fr-footer"><div className="fr-footer-main"><div className="fr-footer-brand"><img src={logo} alt="ParcelX" /><p>Build your branded shipping business with ParcelX technology and logistics infrastructure.</p></div><div className="fr-footer-links"><div><strong>Franchise</strong><a href="#model">The model</a><a href="#platform">Your platform</a><a href="#how-it-works">How it works</a></div><div><strong>Explore</strong><a href="#operations">Operations</a><a href="#faqs">FAQs</a><a href="#apply">Become a partner</a></div><div><strong>ParcelX</strong><a href="https://parcelx.in/">Website</a><a href="https://seller.parcelx.in/login">Partner login</a><a href="https://seller.parcelx.in/register">Get started</a></div></div></div><div className="fr-footer-bottom"><span>© 2026 ParcelX. All rights reserved.</span><span>Your brand. Our logistics.</span></div></footer>
+      <section className="fr-apply" id="apply">
+        <div className="fr-apply-copy">
+          <div className="fr-section-index">06 / BECOME A PARTNER</div>
+          <h2>Let’s build your<br /><em>shipping business.</em></h2>
+          <p>Tell us a little about your business and where you want to operate. Our franchise team will get in touch to discuss the model and next steps.</p>
+          <div className="fr-apply-note"><span>01</span><div><b>Your brand. Your customers.</b><small>Build the business in your market.</small></div></div>
+          <div className="fr-apply-note"><span>02</span><div><b>ParcelX-powered operations.</b><small>We manage the shipping workflow.</small></div></div>
+        </div>
+        <form className="fr-apply-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
+          <div className="fr-form-head"><span>FRANCHISE ENQUIRY</span><h3>Start a conversation.</h3></div>
+          <div className="fr-form-grid">
+            <label>Full name<input required name="name" placeholder="Your name" /></label>
+            <label>Mobile number<input required name="phone" type="tel" placeholder="+91" /></label>
+            <label>Email address<input required name="email" type="email" placeholder="you@company.com" /></label>
+            <label>City / State<input required name="location" placeholder="Your operating city" /></label>
+            <label>Business name<input name="business" placeholder="Business name (optional)" /></label>
+            <label>Monthly shipment volume<select name="volume" defaultValue=""><option value="" disabled>Select volume</option><option>Below 500</option><option>500–2,000</option><option>2,000–5,000</option><option>5,000+</option></select></label>
+          </div>
+          <button className="fr-button fr-form-submit" type="submit">Submit franchise enquiry <span>↗</span></button>
+          {submitted && <p className="fr-form-note" role="status">Thank you for your interest. This enquiry form still needs a lead-submission integration before launch.</p>}
+          <small className="fr-privacy-note">Your information will only be used to follow up on this franchise enquiry.</small>
+        </form>
+      </section>
+
+      <section className="fr-faq" id="faqs">
+        <div className="fr-faq-heading">
+          <div className="fr-section-index">07 / FAQs</div>
+          <h2>Questions before<br /><em>you get started?</em></h2>
+          <p>Understand the partner role, the platform and the logistics operations handled by ParcelX.</p>
+        </div>
+        <div className="fr-faq-list">
+          {faqs.map(([question, answer], index) => (
+            <article className={activeFaq === index ? "fr-faq-item is-active" : "fr-faq-item"} key={question}>
+              <button type="button" aria-expanded={activeFaq === index} onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}>
+                <span>{question}</span><b>{activeFaq === index ? "−" : "+"}</b>
+              </button>
+              {activeFaq === index && <p>{answer}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <footer className="fr-footer">
+        <div className="fr-footer-main">
+          <div className="fr-footer-brand"><img src={logo} alt="ParcelX" /><p>Build your branded shipping business with ParcelX technology and logistics infrastructure.</p></div>
+          <div className="fr-footer-links">
+            <div><strong>Franchise</strong><a href="#model">The model</a><a href="#platform">Your platform</a><a href="#process">How it works</a></div>
+            <div><strong>Explore</strong><a href="#operations">Operations</a><a href="#faqs">FAQs</a><a href="#apply">Become a partner</a></div>
+            <div><strong>ParcelX</strong><a href="https://parcelx.in/">Website</a><a href="https://seller.parcelx.in/login">Partner login</a><a href="https://seller.parcelx.in/register">Get started</a></div>
+          </div>
+        </div>
+        <div className="fr-footer-bottom"><span>© 2026 ParcelX. All rights reserved.</span><span>Your brand. Our logistics.</span></div>
+      </footer>
     </main>
   );
 }
